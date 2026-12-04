@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="108" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
+    <author>Custom Build</author>
+    <version>1.1.4.0</version>
+    <title>
+        <en>Lizard SLT 16G-X Auto-Telescope</en>
+    </title>
+    <description>
+        <en><![CDATA[The Lizard SLT 16G-X is a compact, self-loading gooseneck trailer equipped with an optical Auto-Telescope Sensor that detects the size of any attached header, forage header, or 3-point implement and automatically extends the trailer frame up to +5.0 meters in one fluid motion as you fold (X) for transport.
+
+Features:
+- Price: $18,500
+- Smart LiDAR Auto-Telescope Chassis (Compact Short -> +5.0m Extended automatically on fold)
+- 2-Component Physics Telescoping Frame (wheels, fenders, and lift arm slide smoothly with the rear half)
+- Height-adjustable Gooseneck Ball & 5th-Wheel Kingpin Hitch
+- Swing-out Hydraulic 3-Point & Header Self-Loading Lift Arm
+- Auto-swapping Combine Header, Forage Header, and 3-Point Quick-Hitch Cradles
+- Continental HybridTrac HD3 & CrossTrac HD3 Tire Options
+- Optional Warning Beacons & DOT Reflective Stripes
+- Main Frame, Accent, and Rim Color Configurations
+- Tension Belts for securing loads]]></en>
+    </description>
+    <iconFilename>icon_lizardSLT16S.dds</iconFilename>
+    <multiplayer supported="true"/>
+    <l10n filenamePrefix="translations/l10n"/>
+    <storeItems>
+        <storeItem xmlFilename="xml/lizardSLT16S.xml"/>
+    </storeItems>
+    <extraSourceFiles>
+        <sourceFile filename="scripts/HeaderStrapLockEvent.lua"/>
+    </extraSourceFiles>
+    <specializations>
+        <specialization name="autoTelescopeSensor" className="AutoTelescopeSensor" filename="scripts/AutoTelescopeSensor.lua"/>
+        <specialization name="headerStrapLock" className="HeaderStrapLock" filename="scripts/HeaderStrapLock.lua"/>
+        <specialization name="powerPackSound" className="PowerPackSound" filename="scripts/PowerPackSound.lua"/>
+    </specializations>
+    <vehicleTypes>
+        <type name="lizardSLT16S" parent="trailer" className="Vehicle" filename="$dataS/scripts/vehicles/Vehicle.lua">
+            <specialization name="autoTelescopeSensor"/>
+            <specialization name="headerStrapLock"/>
+            <specialization name="powerPackSound"/>
+        </type>
+    </vehicleTypes>
+</modDesc>

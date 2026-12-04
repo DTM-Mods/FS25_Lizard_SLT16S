@@ -1,0 +1,437 @@
+<?xml version='1.0' encoding='iso-8859-1'?>
+<i3D xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="lizardSLT16S" version="1.6" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0" />
+  </Asset>
+  <Files>
+    <File fileId="1" filename="$data/shaders/vehicleShader.xml" />
+    <File fileId="2" filename="$data/shared/white_diffuse.dds" />
+    <File fileId="3" filename="$data/shared/default_normal.dds" />
+    <File fileId="4" filename="$data/shared/default_vmask.dds" />
+    <File fileId="5" filename="$data/shared/detailLibrary/flat_normal.dds" />
+    <File fileId="6" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_specular.dds" />
+    <File fileId="7" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_diffuse.dds" />
+    <File fileId="8" filename="$data/shared/detailLibrary/metallic/clear_specular.dds" />
+    <File fileId="9" filename="$data/shared/detailLibrary/metallic/clear_diffuse.dds" />
+    <File fileId="10" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_specular.dds" />
+    <File fileId="11" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_normal.dds" />
+    <File fileId="12" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubberBlack_diffuse.dds" />
+    <File fileId="13" filename="$data/shared/detailLibrary/nonMetallic/reflector/reflector_specular.dds" />
+    <File fileId="14" filename="$data/shared/detailLibrary/nonMetallic/reflector/reflector_diffuse.dds" />
+    <File fileId="15" filename="$data/shared/detailLibrary/metallic/silverScratched_specular.dds" />
+    <File fileId="16" filename="$data/shared/detailLibrary/metallic/silverScratched_diffuse.dds" />
+    <File fileId="17" filename="../textures/decal_slt16gx.dds" />
+    <File fileId="18" filename="../textures/extinguisher_label.dds" />
+    <File fileId="19" filename="../textures/extinguisher_gauge.dds" />
+  </Files>
+  <Materials>
+    <Material name="collision_mat" materialId="1" diffuseColor="0.2 0.8 0.2 1" />
+    <Material name="body_mat" materialId="2" customShaderId="1">
+      <Texture fileId="2" />
+      <Normalmap fileId="3" />
+      <Glossmap fileId="4" />
+      <Custommap name="detailSpecular" fileId="6" />
+      <Custommap name="detailNormal" fileId="5" />
+      <Custommap name="detailDiffuse" fileId="7" />
+      <CustomParameter name="colorScale" value="0.06 0.08 0.10" />
+    </Material>
+    <Material name="body2_mat" materialId="12" customShaderId="1">
+      <Texture fileId="2" />
+      <Normalmap fileId="3" />
+      <Glossmap fileId="4" />
+      <Custommap name="detailSpecular" fileId="6" />
+      <Custommap name="detailNormal" fileId="5" />
+      <Custommap name="detailDiffuse" fileId="7" />
+      <CustomParameter name="colorScale" value="0.55 0.04 0.03" />
+    </Material>
+    <Material name="filter_blue_mat" materialId="16" customShaderId="1">
+      <Texture fileId="2" />
+      <Normalmap fileId="3" />
+      <Glossmap fileId="4" />
+      <Custommap name="detailSpecular" fileId="6" />
+      <Custommap name="detailNormal" fileId="5" />
+      <Custommap name="detailDiffuse" fileId="7" />
+      <CustomParameter name="colorScale" value="0.015 0.09 0.65" />
+    </Material>
+    <Material name="tank_band_black_mat" materialId="15" customShaderId="1">
+      <Texture fileId="2" />
+      <Normalmap fileId="3" />
+      <Glossmap fileId="4" />
+      <Custommap name="detailSpecular" fileId="6" />
+      <Custommap name="detailNormal" fileId="5" />
+      <Custommap name="detailDiffuse" fileId="7" />
+      <CustomParameter name="colorScale" value="0.008 0.008 0.008" />
+    </Material>
+    <Material name="extinguisher_red_mat" materialId="10" customShaderId="1">
+      <Texture fileId="2" />
+      <Normalmap fileId="3" />
+      <Glossmap fileId="4" />
+      <Custommap name="detailSpecular" fileId="6" />
+      <Custommap name="detailNormal" fileId="5" />
+      <Custommap name="detailDiffuse" fileId="7" />
+      <CustomParameter name="colorScale" value="0.58 0.015 0.012" />
+    </Material>
+    <Material name="extinguisher_brass_mat" materialId="9" customShaderId="1">
+      <Texture fileId="2" />
+      <Normalmap fileId="3" />
+      <Glossmap fileId="4" />
+      <Custommap name="detailSpecular" fileId="8" />
+      <Custommap name="detailNormal" fileId="5" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.48 0.29 0.085" />
+    </Material>
+    <Material name="extinguisher_label_mat" materialId="7" diffuseColor="1 1 1 1" specularColor="0.15 0.3 0.1">
+      <Texture fileId="18" />
+    </Material>
+    <Material name="extinguisher_gauge_mat" materialId="5" diffuseColor="1 1 1 1" specularColor="0.15 0.3 0.1">
+      <Texture fileId="19" />
+    </Material>
+    <Material name="steel_dark_mat" materialId="8" customShaderId="1">
+      <Texture fileId="2" />
+      <Normalmap fileId="3" />
+      <Glossmap fileId="4" />
+      <Custommap name="detailSpecular" fileId="6" />
+      <Custommap name="detailNormal" fileId="5" />
+      <Custommap name="detailDiffuse" fileId="7" />
+      <CustomParameter name="colorScale" value="0.02 0.02 0.025" />
+    </Material>
+    <Material name="galvanized_mat" materialId="13" customShaderId="1">
+      <Texture fileId="2" />
+      <Normalmap fileId="3" />
+      <Glossmap fileId="4" />
+      <Custommap name="detailSpecular" fileId="15" />
+      <Custommap name="detailNormal" fileId="5" />
+      <Custommap name="detailDiffuse" fileId="16" />
+      <CustomParameter name="colorScale" value="0.72 0.75 0.78" />
+    </Material>
+    <Material name="chrome_mat" materialId="3" customShaderId="1">
+      <Texture fileId="2" />
+      <Normalmap fileId="3" />
+      <Glossmap fileId="4" />
+      <Custommap name="detailSpecular" fileId="8" />
+      <Custommap name="detailNormal" fileId="5" />
+      <Custommap name="detailDiffuse" fileId="9" />
+    </Material>
+    <Material name="rubber_mat" materialId="6" customShaderId="1">
+      <Texture fileId="2" />
+      <Normalmap fileId="3" />
+      <Glossmap fileId="4" />
+      <Custommap name="detailSpecular" fileId="10" />
+      <Custommap name="detailNormal" fileId="11" />
+      <Custommap name="detailDiffuse" fileId="12" />
+      <CustomParameter name="porosity" value="0.5" />
+    </Material>
+    <Material name="dot_stripe_mat" materialId="4" customShaderId="1">
+      <Texture fileId="2" />
+      <Normalmap fileId="3" />
+      <Glossmap fileId="4" />
+      <Custommap name="detailSpecular" fileId="13" />
+      <Custommap name="detailNormal" fileId="5" />
+      <Custommap name="detailDiffuse" fileId="14" />
+      <CustomParameter name="colorScale" value="0.85 0.04 0.03" />
+      <CustomParameter name="clearCoatIntensity" value="0.25" />
+      <CustomParameter name="clearCoatSmoothness" value="1" />
+    </Material>
+    <Material name="decal_mat" materialId="11" alphaBlending="true" specularColor="0.35 1 0.15">
+      <Texture fileId="17" />
+    </Material>
+    <Material name="sensor_glow_mat" materialId="14" diffuseColor="0.05 0.85 1.0 1" emissiveColor="0.08 0.90 1.0 1" specularColor="0.8 1 0.1" />
+  </Materials>
+  <Shapes externalShapesFile="lizardSLT16S.i3d.shapes">
+  </Shapes>
+  <Scene>
+    <Shape name="lizardSLT16S_front_component1" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="149" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" clipDistance="300">
+      <TransformGroup name="collisions_front" nodeId="150">
+        <Shape name="col_frontRailLeft" shapeId="2" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="151" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+        <Shape name="col_frontRailRight" shapeId="3" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="152" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+      </TransformGroup>
+      <TransformGroup name="frontFrame_vis_group" nodeId="153">
+        <Shape name="centerRodFixedGuide1_vis" shapeId="4" nodeId="154" castsShadows="true" receiveShadows="true" materialIds="2" clipDistance="300" />
+        <Shape name="centerRodFixedGuide2_vis" shapeId="5" nodeId="155" castsShadows="true" receiveShadows="true" materialIds="2" clipDistance="300" />
+        <Shape name="centerTelescopeRod_vis" shapeId="6" nodeId="156" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+        <TransformGroup name="frontDotStripes" nodeId="157">
+          <Shape name="frontDotStripes_vis" shapeId="7" nodeId="158" castsShadows="true" receiveShadows="true" materialIds="4" clipDistance="300" />
+        </TransformGroup>
+        <TransformGroup name="frontExtinguisherMount" translation="0.723307 1.52335 2.62626" rotation="-44.4975 104.995 -1.4849e-05" nodeId="159">
+          <Shape name="frontExtinguisherGauge_vis" translation="2.38419e-07 0 2.98023e-08" rotation="-1.70755e-06 -1.31441e-07 1.7909e-07" shapeId="8" nodeId="160" castsShadows="true" receiveShadows="true" materialIds="5" clipDistance="300" />
+          <Shape name="frontExtinguisherHardware_vis" translation="2.38419e-07 0 2.98023e-08" rotation="-1.70755e-06 -1.31441e-07 1.7909e-07" shapeId="9" nodeId="161" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          <Shape name="frontExtinguisherHoseFitting_vis" translation="2.38419e-07 0 2.98023e-08" rotation="-1.70755e-06 -1.31441e-07 1.7909e-07" shapeId="10" nodeId="162" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          <Shape name="frontExtinguisherHose_vis" translation="2.38419e-07 0 2.98023e-08" rotation="-1.70755e-06 -1.31441e-07 1.7909e-07" shapeId="11" nodeId="163" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+          <Shape name="frontExtinguisherLabel_vis" translation="2.38419e-07 0 2.98023e-08" rotation="-1.70755e-06 -1.31441e-07 1.7909e-07" shapeId="12" nodeId="164" castsShadows="true" receiveShadows="true" materialIds="7" clipDistance="300" />
+          <Shape name="frontExtinguisherTrim_vis" translation="2.38419e-07 0 2.98023e-08" rotation="-1.70755e-06 -1.31441e-07 1.7909e-07" shapeId="13" nodeId="165" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+          <Shape name="frontExtinguisherValve_vis" translation="2.38419e-07 0 2.98023e-08" rotation="-1.70755e-06 -1.31441e-07 1.7909e-07" shapeId="14" nodeId="166" castsShadows="true" receiveShadows="true" materialIds="9" clipDistance="300" />
+          <Shape name="frontExtinguisher_vis" translation="2.38419e-07 0 2.98023e-08" rotation="-1.70755e-06 -1.31441e-07 1.7909e-07" shapeId="15" nodeId="167" castsShadows="true" receiveShadows="true" materialIds="10" clipDistance="300" />
+        </TransformGroup>
+        <Shape name="frontFrame_vis" shapeId="16" nodeId="168" castsShadows="true" receiveShadows="true" materialIds="2" clipDistance="300" />
+        <TransformGroup name="frontLights" nodeId="169">
+          <TransformGroup name="lightAmber1" translation="1.29 0.86 2.25" nodeId="170" rotation="0 90 0" />
+          <TransformGroup name="lightAmber2" translation="-1.29 0.86 2.25" nodeId="171" rotation="0 -90 0" />
+        </TransformGroup>
+        <Shape name="frontValveFittings_vis" shapeId="17" nodeId="172" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+        <Shape name="frontValveHoses_vis" shapeId="18" nodeId="173" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+        <TransformGroup name="gooseneckHitch" nodeId="174">
+          <TransformGroup name="electric" translation="0 1.95 4.04" nodeId="175" />
+          <TransformGroup name="electric_detached" translation="0 1.94 4" nodeId="176">
+            <Shape name="electric_detached_vis" shapeId="19" nodeId="177" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+          </TransformGroup>
+          <Shape name="gooseneckDecals_vis" shapeId="20" nodeId="178" castsShadows="true" receiveShadows="true" materialIds="11" clipDistance="300" />
+          <Shape name="gooseneckElbowPins_vis" shapeId="21" nodeId="179" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          <TransformGroup name="gooseneckElbowXRot" translation="0 2.2 4.42" nodeId="180">
+            <TransformGroup name="gooseneckCouplerXRot" translation="0 -0.46 1.18" nodeId="181">
+              <Shape name="gooseneckBarrel_vis" shapeId="22" nodeId="182" castsShadows="true" receiveShadows="true" materialIds="2" clipDistance="300" />
+              <TransformGroup name="gooseneckTransxY" translation="0 -0.49 0" nodeId="183">
+                <TransformGroup name="gooseneckReceiver" nodeId="184">
+                  <Shape name="gooseneckCoupler_vis" shapeId="23" nodeId="185" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+                  <TransformGroup name="semiTrailerCar" nodeId="186" rotation="0 90 0" />
+                </TransformGroup>
+                <TransformGroup name="kingPinHitch" nodeId="187">
+                  <Shape name="kingPin_vis" shapeId="24" nodeId="188" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+                  <TransformGroup name="semiTrailer" translation="0 -0.05 0" nodeId="189" rotation="0 90 0" />
+                </TransformGroup>
+              </TransformGroup>
+            </TransformGroup>
+            <Shape name="gooseneckFrontPins_vis" shapeId="25" nodeId="190" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+            <Shape name="gooseneckNoseArm_vis" shapeId="26" nodeId="191" castsShadows="true" receiveShadows="true" materialIds="2" clipDistance="300" />
+          </TransformGroup>
+          <Shape name="gooseneckLockPins_vis" shapeId="27" nodeId="192" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+          <Shape name="gooseneckNeck_vis" shapeId="28" nodeId="193" castsShadows="true" receiveShadows="true" materialIds="2" clipDistance="300" />
+        </TransformGroup>
+        <Shape name="hydraulicLeverBoot1_vis" shapeId="29" nodeId="194" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+        <Shape name="hydraulicLeverBoot2_vis" shapeId="30" nodeId="195" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+        <Shape name="hydraulicLeverBoot3_vis" shapeId="31" nodeId="196" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+        <Shape name="hydraulicLeverBoot4_vis" shapeId="32" nodeId="197" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+        <Shape name="hydraulicValveKnobs_vis" shapeId="33" nodeId="198" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+        <Shape name="hydraulicValveLevers_vis" shapeId="34" nodeId="199" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+        <Shape name="hydraulicValvesBracket_vis" shapeId="35" nodeId="200" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+        <Shape name="hydraulicValves_vis" shapeId="36" nodeId="201" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+        <Shape name="innerSlideRails_vis" shapeId="37" nodeId="202" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+        <Shape name="railSensorStrip_vis" shapeId="38" nodeId="203" castsShadows="true" receiveShadows="true" materialIds="14" clipDistance="300" />
+        <Shape name="sensorPodBody_vis" shapeId="39" nodeId="204" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+        <Shape name="sensorPodGlow_vis" shapeId="40" nodeId="205" castsShadows="true" receiveShadows="true" materialIds="14" clipDistance="300" />
+        <Shape name="supportCrankBearing_vis" shapeId="41" nodeId="206" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+        <Shape name="supportCrankBolts_vis" shapeId="42" nodeId="207" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+        <TransformGroup name="supportMain" translation="0 0.85 2.84" nodeId="208">
+          <TransformGroup name="supportHandle_zRot" translation="0.08 0.2 0" nodeId="209">
+            <Shape name="supportHandleGrip_vis" shapeId="43" nodeId="210" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+            <Shape name="supportHandle_vis" shapeId="44" nodeId="211" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          </TransformGroup>
+          <Shape name="supportHousing_vis" shapeId="45" nodeId="212" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+          <TransformGroup name="supportLeg" translation="0 -0.25 0" nodeId="213">
+            <Shape name="col_leg" shapeId="46" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="214" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+            <Shape name="supportLeg_vis" shapeId="47" nodeId="215" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="telescopeRib1" translation="0 0.78 0.64" nodeId="216">
+          <Shape name="telescopeRib1_pad_vis" shapeId="48" nodeId="217" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+          <Shape name="telescopeRib1_vis" shapeId="49" nodeId="218" castsShadows="true" receiveShadows="true" materialIds="2" clipDistance="300" />
+        </TransformGroup>
+        <TransformGroup name="telescopeRib2" translation="0 0.78 0.5" nodeId="219">
+          <Shape name="telescopeRib2_pad_vis" shapeId="48" nodeId="220" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+          <Shape name="telescopeRib2_vis" shapeId="50" nodeId="221" castsShadows="true" receiveShadows="true" materialIds="2" clipDistance="300" />
+        </TransformGroup>
+        <TransformGroup name="telescopeRib3" translation="0 0.78 0.36" nodeId="222">
+          <Shape name="telescopeRib3_pad_vis" shapeId="48" nodeId="223" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+          <Shape name="telescopeRib3_vis" shapeId="51" nodeId="224" castsShadows="true" receiveShadows="true" materialIds="2" clipDistance="300" />
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="telescopeJoint" translation="0 0.78 0.35" nodeId="225" />
+    </Shape>
+    <Shape name="lizardSLT16S_rear_component2" shapeId="52" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="226" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" clipDistance="300">
+      <TransformGroup name="collisions_rear" nodeId="227">
+        <Shape name="col_fenderLeft" shapeId="53" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="228" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+        <Shape name="col_fenderRight" shapeId="54" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="229" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+        <Shape name="col_rearRailLeft" shapeId="55" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="230" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+        <Shape name="col_rearRailRight" shapeId="56" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" density="0.001" nodeId="231" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+      </TransformGroup>
+      <TransformGroup name="rearFrame_vis_group" nodeId="232">
+        <Shape name="adapterRackHardware_vis" shapeId="57" nodeId="233" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+        <Shape name="adapterRackPads_vis" shapeId="58" nodeId="234" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+        <Shape name="adapterRack_vis" shapeId="59" nodeId="235" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+        <Shape name="collarSensorGlow_vis" shapeId="60" nodeId="236" castsShadows="true" receiveShadows="true" materialIds="14" clipDistance="300" />
+        <Shape name="curvedSwingTrack_vis" shapeId="61" nodeId="237" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+        <Shape name="engineBlock_vis" shapeId="62" nodeId="238" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+        <Shape name="engineChrome_vis" shapeId="63" nodeId="239" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+        <TransformGroup name="engineHood" translation="0.34 1.24 -1.9" nodeId="240">
+          <Shape name="engineHoodBack_vis" shapeId="64" nodeId="241" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+          <Shape name="engineHoodHingeBoltsMoving_vis" shapeId="65" nodeId="242" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          <Shape name="engineHoodHingesMoving_vis" shapeId="66" nodeId="243" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+          <Shape name="engineHood_vis" shapeId="67" nodeId="244" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+        </TransformGroup>
+        <Shape name="engineHoodHingePins_vis" shapeId="68" nodeId="245" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+        <Shape name="engineHoodHingesFixed_vis" shapeId="69" nodeId="246" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+        <Shape name="engineHoodRubberStops_vis" shapeId="70" nodeId="247" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+        <Shape name="engineTrim_vis" shapeId="71" nodeId="248" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+        <TransformGroup name="fendersDual" nodeId="249">
+          <Shape name="fendersDual_vis" shapeId="72" nodeId="250" castsShadows="true" receiveShadows="true" materialIds="2" clipDistance="300" />
+          <Shape name="mudflaps_vis" shapeId="73" nodeId="251" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+          <TransformGroup name="wheelChock01" translation="1.12 0.415 -1.555" rotation="-0 -90 0" nodeId="252" />
+          <TransformGroup name="wheelChock02" translation="1.12 0.415 -1.885" rotation="-0 -90 0" nodeId="253" />
+          <Shape name="wheelChockBox_vis" shapeId="74" nodeId="254" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+        </TransformGroup>
+        <TransformGroup name="forageToolStatic" translation="0.48 0.845 -0.72" nodeId="255">
+          <Shape name="forageToolStaticChrome_vis" shapeId="75" nodeId="256" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          <Shape name="forageToolStaticGalv_vis" shapeId="76" nodeId="257" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+          <Shape name="forageToolStatic_vis" shapeId="77" nodeId="258" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+        </TransformGroup>
+        <TransformGroup name="headerToolStatic" translation="-0.48 0.845 -0.72" nodeId="259">
+          <Shape name="headerToolStaticChrome_vis" shapeId="78" nodeId="260" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          <Shape name="headerToolStaticGalv_vis" shapeId="79" nodeId="261" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+          <Shape name="headerToolStaticRubber_vis" shapeId="80" nodeId="262" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+          <Shape name="headerToolStatic_vis" shapeId="81" nodeId="263" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+        </TransformGroup>
+        <Shape name="hydraulicPowerPack_vis" shapeId="82" nodeId="264" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+        <TransformGroup name="implementToolStatic" translation="0 0.845 -0.72" nodeId="265">
+          <Shape name="implementToolStaticChrome_vis" shapeId="83" nodeId="266" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          <Shape name="implementToolStatic_vis" shapeId="84" nodeId="267" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+        </TransformGroup>
+        <TransformGroup name="licensePlateBack" translation="0.55 0.6 -5.54" nodeId="268" rotation="0 180 0" />
+        <TransformGroup name="liftYRot" translation="1.023 0.905 -4.85" nodeId="269">
+          <TransformGroup name="liftTurretBody" translation="-1.023 0 0" nodeId="270">
+            <Shape name="hydraulicTankBands_vis" shapeId="85" nodeId="271" castsShadows="true" receiveShadows="true" materialIds="15" clipDistance="300" />
+            <Shape name="hydraulicTankDetail_vis" shapeId="86" nodeId="272" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+            <Shape name="hydraulicTankFilterHead_vis" shapeId="87" nodeId="273" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+            <Shape name="hydraulicTankFilter_vis" shapeId="88" nodeId="274" castsShadows="true" receiveShadows="true" materialIds="16" clipDistance="300" />
+            <Shape name="hydraulicTank_vis" shapeId="89" nodeId="275" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+            <Shape name="liftCenterMast_vis" shapeId="90" nodeId="276" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+            <TransformGroup name="liftCylinder" translation="0 1.16 -0.0599999" rotation="55.5481 -180 2.83364e-06" nodeId="277">
+              <Shape name="liftCylinderHardware_vis" translation="5.68434e-14 0 2.38419e-07" rotation="0 -2.03555e-13 -6.10666e-13" shapeId="91" nodeId="278" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+              <Shape name="liftCylinder_vis" translation="5.68434e-14 0 2.38419e-07" rotation="0 -2.03555e-13 -6.10666e-13" shapeId="92" nodeId="279" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+              <TransformGroup name="liftPunch" translation="1.13687e-13 0 1.04293" rotation="0 -2.03555e-13 -6.10666e-13" nodeId="280">
+                <Shape name="liftPunch_vis" translation="5.68434e-14 4.76837e-07 -2.38419e-07" rotation="0 -2.03555e-13 -6.10666e-13" shapeId="93" nodeId="281" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+              </TransformGroup>
+            </TransformGroup>
+            <TransformGroup name="liftLowerLinkXRot1" translation="0 0.22 -0.31" nodeId="282">
+              <TransformGroup name="implementToolRot" translation="0 0.08 -0.76" nodeId="283">
+                <TransformGroup name="attacherJointBack" translation="0 0.12 -0.45" nodeId="284" rotation="0 90 0" />
+                <TransformGroup name="cutter" translation="0 0.18 -0.58" nodeId="285" rotation="0 90 0" />
+                <TransformGroup name="forageCutter" translation="0 0.2 -0.58" nodeId="286" rotation="0 90 0" />
+                <TransformGroup name="forageTool" nodeId="287">
+                  <Shape name="forageCradle_vis" shapeId="94" nodeId="288" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+                </TransformGroup>
+                <TransformGroup name="headerTool" nodeId="289">
+                  <Shape name="headerCradle_vis" shapeId="95" nodeId="290" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+                </TransformGroup>
+                <TransformGroup name="implementTool" nodeId="291">
+                  <TransformGroup name="attacherJointBackArmTop" translation="0 0.74 -0.0599999" nodeId="292" />
+                  <TransformGroup name="implementHookLeft" translation="0.435 0 0" nodeId="293">
+                    <Shape name="implementHookLeftChrome_vis" shapeId="96" nodeId="294" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+                    <Shape name="implementHookLeft_vis" shapeId="97" nodeId="295" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+                  </TransformGroup>
+                  <TransformGroup name="implementHookRight" translation="-0.435 0 0" nodeId="296">
+                    <Shape name="implementHookRightChrome_vis" shapeId="96" nodeId="297" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+                    <Shape name="implementHookRight_vis" shapeId="97" nodeId="298" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+                  </TransformGroup>
+                  <Shape name="implementQuickHitchPins_vis" shapeId="98" nodeId="299" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+                  <Shape name="implementQuickHitch_vis" shapeId="99" nodeId="300" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+                </TransformGroup>
+                <TransformGroup name="liftUpperLink_ref" translation="0 0.66 0" nodeId="301" />
+                <TransformGroup name="m1240Tool" nodeId="302">
+                  <Shape name="m1240Adapter_vis" shapeId="100" nodeId="303" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+                </TransformGroup>
+              </TransformGroup>
+              <TransformGroup name="liftCylinder_ref" translation="0 0.08 -0.34" nodeId="304" />
+              <Shape name="liftLowerArms_vis" shapeId="101" nodeId="305" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+            </TransformGroup>
+            <Shape name="liftSwingBoom_vis" shapeId="102" nodeId="306" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+            <Shape name="liftTurretPins_vis" shapeId="103" nodeId="307" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+            <TransformGroup name="liftUpperLinkArm" translation="0 0.75 -0.15" rotation="-12.8581 -180 4.88335e-06" nodeId="308">
+              <Shape name="liftUpperLinkHardware_vis" translation="-2.84217e-14 0 0" rotation="0 1.01778e-13 0" shapeId="104" nodeId="309" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+              <TransformGroup name="liftUpperLinkTopArm" translation="-2.84217e-14 -1.19209e-07 0.943663" rotation="0 1.01778e-13 0" nodeId="310">
+                <Shape name="liftUpperLinkRod_vis" translation="-2.84217e-14 0 0" rotation="0 1.01778e-13 0" shapeId="105" nodeId="311" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+              </TransformGroup>
+              <Shape name="liftUpperLink_vis" translation="-2.84217e-14 0 0" rotation="0 1.01778e-13 0" shapeId="106" nodeId="312" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+            </TransformGroup>
+            <TransformGroup name="liftYRotCylinder_ref" translation="0.62 0.035 -0.22" nodeId="313" />
+            <Shape name="rearSensorBody_vis" shapeId="107" nodeId="314" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+            <Shape name="rearSensorGlow_vis" shapeId="108" nodeId="315" castsShadows="true" receiveShadows="true" materialIds="14" clipDistance="300" />
+            <Shape name="turntableHoseFittings_vis" shapeId="109" nodeId="316" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+            <Shape name="turntableHoses_vis" shapeId="110" nodeId="317" castsShadows="true" receiveShadows="true" materialIds="6" clipDistance="300" />
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="liftYRotCylinder" translation="0.15 0.94 -3.55" rotation="-0 162.818 -0" nodeId="318">
+          <Shape name="liftYRotCylinderHardware_vis" shapeId="111" nodeId="319" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          <Shape name="liftYRotCylinder_vis" shapeId="112" nodeId="320" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+          <TransformGroup name="liftYRotPunch" translation="-1.19209e-07 0 1.59101" nodeId="321">
+            <Shape name="liftYRotPunch_vis" shapeId="113" nodeId="322" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          </TransformGroup>
+        </TransformGroup>
+        <Shape name="liftYRotCylinderMount_vis" shapeId="114" nodeId="323" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+        <TransformGroup name="m1240ToolStatic" translation="0 0.85 -1.24" nodeId="324">
+          <Shape name="m1240ToolStaticChrome_vis" shapeId="115" nodeId="325" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          <Shape name="m1240ToolStaticGalv_vis" shapeId="116" nodeId="326" castsShadows="true" receiveShadows="true" materialIds="13" clipDistance="300" />
+          <Shape name="m1240ToolStatic_vis" shapeId="117" nodeId="327" castsShadows="true" receiveShadows="true" materialIds="12" clipDistance="300" />
+        </TransformGroup>
+        <TransformGroup name="powerPackSoundNode" translation="0.68 1.24 -1.9" nodeId="328" />
+        <TransformGroup name="rearBeacons" nodeId="329">
+          <TransformGroup name="lightsBeacon3" translation="1.08 0.92 -5.32" nodeId="330" />
+          <TransformGroup name="lightsBeacon4" translation="-1.08 0.92 -5.32" nodeId="331" />
+        </TransformGroup>
+        <TransformGroup name="rearDotStripes" nodeId="332">
+          <Shape name="rearDotStripes_vis" shapeId="118" nodeId="333" castsShadows="true" receiveShadows="true" materialIds="4" clipDistance="300" />
+        </TransformGroup>
+        <Shape name="rearFrame_vis" shapeId="119" nodeId="334" castsShadows="true" receiveShadows="true" materialIds="2" clipDistance="300" />
+        <Shape name="rearHydraulicLines_vis" shapeId="120" nodeId="335" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+        <TransformGroup name="rearLights" nodeId="336">
+          <Light name="backLightsHigh1" translation="0.94 0.64 -5.58" nodeId="337" rotation="-15 0 0" type="spot" color="0.5 0 0" emitDiffuse="true" emitSpecular="true" range="2.5" coneAngle="110" dropOff="2" clipDistance="75" />
+          <Light name="backLightsHigh2" translation="-0.94 0.64 -5.58" nodeId="338" rotation="-15 0 0" type="spot" color="0.5 0 0" emitDiffuse="true" emitSpecular="true" range="2.5" coneAngle="110" dropOff="2" clipDistance="75" />
+          <TransformGroup name="lightAmber3" translation="1.3 0.86 -1.2" nodeId="339" rotation="0 90 0" />
+          <TransformGroup name="lightAmber4" translation="-1.3 0.86 -1.2" nodeId="340" rotation="0 -90 0" />
+          <TransformGroup name="lightAmber5" translation="1.67 1.12 -3.96" nodeId="341" rotation="0 90 0" />
+          <TransformGroup name="lightAmber6" translation="-1.67 1.12 -3.96" nodeId="342" rotation="0 -90 0" />
+          <TransformGroup name="lightOvalLeft" translation="0.94 0.64 -5.535" nodeId="343" rotation="0 180 0" />
+          <TransformGroup name="lightOvalRight" translation="-0.94 0.64 -5.535" nodeId="344" rotation="0 180 0" />
+          <TransformGroup name="lightRed1" translation="0.22 0.66 -5.535" nodeId="345" rotation="0 180 0" />
+          <TransformGroup name="lightRed2" translation="0 0.66 -5.535" nodeId="346" rotation="0 180 0" />
+          <TransformGroup name="lightRed3" translation="-0.22 0.66 -5.535" nodeId="347" rotation="0 180 0" />
+          <TransformGroup name="plateNumberLight" translation="0.55 0.68 -5.535" nodeId="348" rotation="0 180 0" />
+          <Light name="turnLightLeftBack" translation="0.94 0.64 -5.58" nodeId="349" rotation="-15 0 0" type="spot" color="0.31 0.14 0" emitDiffuse="true" emitSpecular="true" range="2.5" coneAngle="110" dropOff="2" clipDistance="75" />
+          <Light name="turnLightRightBack" translation="-0.94 0.64 -5.58" nodeId="350" rotation="-15 0 0" type="spot" color="0.31 0.14 0" emitDiffuse="true" emitSpecular="true" range="2.5" coneAngle="110" dropOff="2" clipDistance="75" />
+        </TransformGroup>
+        <Shape name="swingTrackBolts_vis" shapeId="121" nodeId="351" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+        <TransformGroup name="telescopeJointRear" translation="0 0.78 0.35" nodeId="352" />
+        <Shape name="telescopeLockChrome_vis" shapeId="122" nodeId="353" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+        <Shape name="telescopeLockCyls_vis" shapeId="123" nodeId="354" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+        <Shape name="telescopeLockHardware_vis" shapeId="124" nodeId="355" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+        <TransformGroup name="tensionBelts" nodeId="356">
+          <Shape name="beltActivationTrigger" shapeId="125" kinematic="true" compound="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="357" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+          <TransformGroup name="startPoint01" translation="1.26 0.9 -0.4" nodeId="358" rotation="0 -90 0">
+            <TransformGroup name="startPoint01End" translation="0 0 2.52" nodeId="359" />
+            <TransformGroup name="tensionBelt01Intersection01" translation="0 0.02 0.51" nodeId="360" />
+            <TransformGroup name="tensionBelt01Intersection02" translation="0 0.02 1.01" nodeId="361" />
+            <TransformGroup name="tensionBelt01Intersection03" translation="0 0.02 1.51" nodeId="362" />
+            <TransformGroup name="tensionBelt01Intersection04" translation="0 0.02 2.01" nodeId="363" />
+          </TransformGroup>
+          <TransformGroup name="startPoint02" translation="1.26 0.9 -1.6" nodeId="364" rotation="0 -90 0">
+            <TransformGroup name="startPoint02End" translation="0 0 2.52" nodeId="365" />
+            <TransformGroup name="tensionBelt02Intersection01" translation="0 0.02 0.51" nodeId="366" />
+            <TransformGroup name="tensionBelt02Intersection02" translation="0 0.02 1.01" nodeId="367" />
+            <TransformGroup name="tensionBelt02Intersection03" translation="0 0.02 1.51" nodeId="368" />
+            <TransformGroup name="tensionBelt02Intersection04" translation="0 0.02 2.01" nodeId="369" />
+          </TransformGroup>
+          <TransformGroup name="startPoint03" translation="1.26 0.9 -2.8" nodeId="370" rotation="0 -90 0">
+            <TransformGroup name="startPoint03End" translation="0 0 2.52" nodeId="371" />
+            <TransformGroup name="tensionBelt03Intersection01" translation="0 0.02 0.51" nodeId="372" />
+            <TransformGroup name="tensionBelt03Intersection02" translation="0 0.02 1.01" nodeId="373" />
+            <TransformGroup name="tensionBelt03Intersection03" translation="0 0.02 1.51" nodeId="374" />
+            <TransformGroup name="tensionBelt03Intersection04" translation="0 0.02 2.01" nodeId="375" />
+          </TransformGroup>
+          <TransformGroup name="startPoint04" translation="1.26 0.9 -4" nodeId="376" rotation="0 -90 0">
+            <TransformGroup name="startPoint04End" translation="0 0 2.52" nodeId="377" />
+            <TransformGroup name="tensionBelt04Intersection01" translation="0 0.02 0.51" nodeId="378" />
+            <TransformGroup name="tensionBelt04Intersection02" translation="0 0.02 1.01" nodeId="379" />
+            <TransformGroup name="tensionBelt04Intersection03" translation="0 0.02 1.51" nodeId="380" />
+            <TransformGroup name="tensionBelt04Intersection04" translation="0 0.02 2.01" nodeId="381" />
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="wheels" nodeId="382">
+          <Shape name="suspensionHardware_vis" shapeId="126" nodeId="383" castsShadows="true" receiveShadows="true" materialIds="3" clipDistance="300" />
+          <Shape name="tandemAxles_vis" shapeId="127" nodeId="384" castsShadows="true" receiveShadows="true" materialIds="8" clipDistance="300" />
+          <TransformGroup name="wheelLeftFront" translation="1.42 0.535 -3.33" nodeId="385" />
+          <TransformGroup name="wheelLeftRear" translation="1.42 0.535 -4.6" nodeId="386" />
+          <TransformGroup name="wheelRightFront" translation="-1.42 0.535 -3.33" nodeId="387" />
+          <TransformGroup name="wheelRightRear" translation="-1.42 0.535 -4.6" nodeId="388" />
+        </TransformGroup>
+      </TransformGroup>
+    </Shape>
+  </Scene>
+</i3D>

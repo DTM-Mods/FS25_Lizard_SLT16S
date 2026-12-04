@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="function_lizardSLT16S" text="Self-loading gooseneck trailer for transporting combine headers, forage headers, and 3-point implements at highway speeds."/>
+        <text name="title_beacons" text="Warning Beacons"/>
+        <text name="title_dotStripes" text="DOT Warning Stripes"/>
+        <text name="title_mainFrameColor" text="Main Frame Color"/>
+        <text name="title_accentColor" text="Lift &amp; Accent Color"/>
+        <text name="config_hybridTrac" text="HybridTrac HD3 (Tandem)"/>
+        <text name="config_crossTrac" text="CrossTrac HD3 (Tandem)"/>
+        <text name="config_gooseneck" text="Gooseneck / Kingpin"/>
+        <text name="action_headerStrapLock" text="Strap down cargo"/>
+        <text name="action_headerStrapUnlock" text="Remove cargo straps"/>
+        <text name="warning_headerStrapLocked" text="Cargo is strapped down. Remove the straps before detaching."/>
+        <text name="warning_headerStrapNoHeader" text="No cargo attached to strap down."/>
+        <text name="warning_headerStrapFoldLocked" text="Cargo is strapped down. Remove the straps before folding or unfolding."/>
+    </texts>
+</l10n>

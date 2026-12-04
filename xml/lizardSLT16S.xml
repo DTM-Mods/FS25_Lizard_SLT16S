@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<vehicle type="lizardSLT16S" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/vehicle.xsd">
+    <storeData>
+        <name>SLT 16G-X Auto-Telescope</name>
+        <specs>
+            <combination filterCategory="trucks"/>
+            <combination filterCategory="cutters"/>
+            <combination filterCategory="cornHeaders"/>
+            <combination filterCategory="forageHarvesterCutters"/>
+        </specs>
+        <functions>
+            <function>$l10n_function_lizardSLT16S</function>
+        </functions>
+        <image>store_lizardSLT16S.dds</image>
+        <price>18500</price>
+        <lifetime>600</lifetime>
+        <rotation>0</rotation>
+        <brand>LIZARD</brand>
+        <category>cutterTrailers</category>
+        <shopFoldingState>0</shopFoldingState>
+    </storeData>
+
+    <base>
+        <typeDesc>$l10n_typeDesc_cutterTrailer</typeDesc>
+        <filename>i3d/lizardSLT16S.i3d</filename>
+        <sounds filename="$data/vehicles/grimme/sl8022/sounds/sl8022.xml" volumeFactor="1.4"/>
+        <size width="3.3" length="11.5" height="2.4" lengthOffset="0.1"/>
+        <components>
+            <component centerOfMass="0 0.65 2.0" solverIterationCount="128" mass="2400"/>
+            <component centerOfMass="0 0.55 -3.6" solverIterationCount="128" mass="2800"/>
+            <joint component1="1" component2="2" node="telescopeJoint" nodeActor1="telescopeJointRear" rotLimit="0 0 0" rotMinLimit="0 0 0" transLimit="0 0 0" transMinLimit="0 0 0" rotLimitForceLimit="-1 -1 -1" transLimitForceLimit="-1 -1 -1" breakable="false" enableCollision="false"/>
+        </components>
+        <schemaOverlay attacherJointPosition="0 0" name="IMPLEMENT"/>
+        <mapHotspot type="TRAILER"/>
+    </base>
+
+    <autoTelescopeSensor animationName="telescopeFrame" baseBedLength="5.97" maxExtension="5.0" clearanceMargin="0.5" swingStartFoldTime="0.60" smoothSpeed="0.45"/>
+
+    <powerPackSound hoodNode="engineHood" rpm="5600">
+        <running file="pdlc/beansAndAlpacasPack/vehicles/lizard/cargoTricycle/sounds/tricycle_engine_loop.gls" linkNode="powerPackSoundNode" loops="0" innerRadius="2" outerRadius="30" volumeScale="0.65" fadeIn="0.15" fadeOut="0.15"/>
+    </powerPackSound>
+
+    <licensePlates>
+        <licensePlate node="licensePlateBack" position="BACK" preferedType="SQUARISH" placementArea="0.02 0.2 0.2 0.2"/>
+    </licensePlates>
+
+    <wheels>
+        <wheelConfigurations>
+            <wheelConfiguration name="$l10n_config_hybridTrac" price="0" saveId="HYBRIDTRAC_16S">
+                <wheels>
+                    <wheel filename="$data/shared/wheels/tires/continental/contiHybridHD3/315_80R22_5.xml" configId="truck2" isLeft="true" hasTireTracks="true" hasParticles="true">
+                        <physics tipOcclusionAreaGroupId="1" restLoad="1.8" repr="wheelLeftFront" forcePointRatio="0.2" initialCompression="20" suspTravel="0.1" spring="38" damper="40" yOffset="0.015" frictionScale="1.9"/>
+                    </wheel>
+                    <wheel filename="$data/shared/wheels/tires/continental/contiHybridHD3/315_80R22_5.xml" configId="truck2" isLeft="false" hasTireTracks="true" hasParticles="true">
+                        <physics tipOcclusionAreaGroupId="1" restLoad="1.8" repr="wheelRightFront" forcePointRatio="0.2" initialCompression="20" suspTravel="0.1" spring="38" damper="40" yOffset="0.015" frictionScale="1.9"/>
+                    </wheel>
+                    <wheel filename="$data/shared/wheels/tires/continental/contiHybridHD3/315_80R22_5.xml" configId="truck2" isLeft="true" hasTireTracks="true" hasParticles="true">
+                        <physics tipOcclusionAreaGroupId="1" restLoad="1.8" repr="wheelLeftRear" forcePointRatio="0.2" initialCompression="20" suspTravel="0.1" spring="42" damper="40" yOffset="0.015" frictionScale="1.9"/>
+                        <wheelChock parkingNode="wheelChock01" filename="$data/shared/assets/wheelChocks/wheelChock02.i3d" color="WELGER_RED1" scale="0.66 0.66 0.66" material="0"/>
+                        <wheelChock parkingNode="wheelChock02" filename="$data/shared/assets/wheelChocks/wheelChock02.i3d" color="WELGER_RED1" scale="0.66 0.66 0.66" material="0" isInverted="true"/>
+                    </wheel>
+                    <wheel filename="$data/shared/wheels/tires/continental/contiHybridHD3/315_80R22_5.xml" configId="truck2" isLeft="false" hasTireTracks="true" hasParticles="true">
+                        <physics tipOcclusionAreaGroupId="1" restLoad="1.8" repr="wheelRightRear" forcePointRatio="0.2" initialCompression="20" suspTravel="0.1" spring="42" damper="40" yOffset="0.015" frictionScale="1.9"/>
+                    </wheel>
+                </wheels>
+            </wheelConfiguration>
+            <wheelConfiguration name="$l10n_config_crossTrac" price="500" saveId="CROSSTRAC_16S">
+                <wheels baseConfig="HYBRIDTRAC_16S">
+                    <wheel filename="$data/shared/wheels/tires/continental/contiCrossTracHD3/315_80R22_5.xml"/>
+                    <wheel filename="$data/shared/wheels/tires/continental/contiCrossTracHD3/315_80R22_5.xml"/>
+                    <wheel filename="$data/shared/wheels/tires/continental/contiCrossTracHD3/315_80R22_5.xml"/>
+                    <wheel filename="$data/shared/wheels/tires/continental/contiCrossTracHD3/315_80R22_5.xml"/>
+                </wheels>
+            </wheelConfiguration>
+        </wheelConfigurations>
+    </wheels>
+
+    <designConfigurations title="$l10n_title_beacons">
+        <designConfiguration name="$l10n_configuration_valueYes" price="150" isDefault="true">
+            <objectChange node="rearBeacons" visibilityActive="true" visibilityInactive="false"/>
+        </designConfiguration>
+        <designConfiguration name="$l10n_configuration_valueNo" price="0">
+            <objectChange node="rearBeacons" visibilityActive="false" visibilityInactive="true"/>
+        </designConfiguration>
+    </designConfigurations>
+
+    <design2Configurations title="$l10n_title_dotStripes">
+        <design2Configuration name="$l10n_configuration_valueYes" price="0" isDefault="true">
+            <objectChange node="frontDotStripes" visibilityActive="true" visibilityInactive="false"/>
+            <objectChange node="rearDotStripes" visibilityActive="true" visibilityInactive="false"/>
+        </design2Configuration>
+        <design2Configuration name="$l10n_configuration_valueNo" price="0">
+            <objectChange node="frontDotStripes" visibilityActive="false" visibilityInactive="true"/>
+            <objectChange node="rearDotStripes" visibilityActive="false" visibilityInactive="true"/>
+        </design2Configuration>
+    </design2Configurations>
+
+    <connectionHoses>
+        <hose inputAttacherJointIndices="1 2" type="electric" node="electric" length="2.8" diameter="0.016" straighteningFactor="1.5">
+            <objectChange node="electric_detached" visibilityActive="false" visibilityInactive="true"/>
+        </hose>
+    </connectionHoses>
+
+    <lights>
+        <sharedLight linkNode="lightAmber1" filename="$data/shared/assets/lights/lizard/sideMarker11Orange.xml"/>
+        <sharedLight linkNode="lightAmber2" filename="$data/shared/assets/lights/lizard/sideMarker11Orange.xml"/>
+        <sharedLight linkNode="lightAmber3" filename="$data/shared/assets/lights/lizard/sideMarker11Orange.xml"/>
+        <sharedLight linkNode="lightAmber4" filename="$data/shared/assets/lights/lizard/sideMarker11Orange.xml"/>
+        <sharedLight linkNode="lightAmber5" filename="$data/shared/assets/lights/lizard/sideMarker11Orange.xml"/>
+        <sharedLight linkNode="lightAmber6" filename="$data/shared/assets/lights/lizard/sideMarker11Orange.xml"/>
+        <sharedLight linkNode="lightRed1" filename="$data/shared/assets/lights/lizard/sideMarker11Red.xml"/>
+        <sharedLight linkNode="lightRed2" filename="$data/shared/assets/lights/lizard/sideMarker11Red.xml"/>
+        <sharedLight linkNode="lightRed3" filename="$data/shared/assets/lights/lizard/sideMarker11Red.xml"/>
+        <sharedLight linkNode="lightOvalLeft" filename="$data/shared/assets/lights/lizard/rearLight13_left.xml"/>
+        <sharedLight linkNode="lightOvalRight" filename="$data/shared/assets/lights/lizard/rearLight13_right.xml"/>
+        <sharedLight linkNode="plateNumberLight" filename="$data/shared/assets/lights/lizard/plateNumberLight03.xml"/>
+        <realLights>
+            <high>
+                <light node="backLightsHigh1" lightTypes="0"/>
+                <light node="backLightsHigh2" lightTypes="0"/>
+                <turnLightLeft node="turnLightLeftBack"/>
+                <turnLightRight node="turnLightRightBack"/>
+                <brakeLight node="backLightsHigh1"/>
+                <brakeLight node="backLightsHigh2"/>
+            </high>
+        </realLights>
+        <beaconLights>
+            <beaconLight node="lightsBeacon3" filename="$data/shared/assets/beaconLights/lizard/beaconLight10.xml"/>
+            <beaconLight node="lightsBeacon4" filename="$data/shared/assets/beaconLights/lizard/beaconLight10.xml"/>
+        </beaconLights>
+    </lights>
+
+    <attachable allowFoldingWhileLowered="false">
+        <inputAttacherJointConfigurations>
+            <inputAttacherJointConfiguration name="$l10n_config_gooseneck" price="0">
+                <inputAttacherJoint node="semiTrailerCar" jointType="semitrailerCar" upperRotationOffset="0" forceSelectionOnAttach="true">
+                    <objectChange node="gooseneckReceiver" visibilityActive="true" visibilityInactive="true"/>
+                    <objectChange node="kingPinHitch" visibilityActive="false" visibilityInactive="false"/>
+                </inputAttacherJoint>
+                <inputAttacherJoint node="semiTrailer" jointType="semitrailer" upperRotationOffset="0" forceSelectionOnAttach="true">
+                    <objectChange node="gooseneckReceiver" visibilityActive="false" visibilityInactive="true"/>
+                    <objectChange node="kingPinHitch" visibilityActive="true" visibilityInactive="false"/>
+                </inputAttacherJoint>
+            </inputAttacherJointConfiguration>
+        </inputAttacherJointConfigurations>
+        <support animationName="moveSupport" delayedOnAttach="true" delayedOnLoad="true" detachAfterAnimation="true" detachAnimationTime="2.5"/>
+        <brakeForce force="1.8"/>
+    </attachable>
+
+    <attacherJoints comboDuration="2">
+        <attacherJoint node="cutter" jointType="cutter" hardAttach="true" enableCollision="false" allowsLowering="false" canTurnOnImplement="false" forceSelectionOnAttach="false" allowsJointLimitMovement="true" rotLimitSpring="7500 7500 7500" rotLimitDamping="1000 1000 1000" transLimitSpring="7500 7500 7500" transLimitDamping="1000 1000 1000">
+            <schema position="0 1" rotation="0" invertX="false"/>
+            <attachSound template="attach01" linkNode="cutter"/>
+            <objectChange node="headerTool" visibilityActive="true" visibilityInactive="false"/>
+            <objectChange node="forageTool" visibilityActive="false" visibilityInactive="false"/>
+            <objectChange node="m1240Tool" visibilityActive="false" visibilityInactive="false"/>
+            <objectChange node="implementTool" visibilityActive="false" visibilityInactive="true"/>
+            <objectChange node="headerToolStatic" visibilityActive="false" visibilityInactive="true"/>
+            <objectChange node="forageToolStatic" visibilityActive="true" visibilityInactive="true"/>
+            <objectChange node="m1240ToolStatic" visibilityActive="true" visibilityInactive="true"/>
+            <objectChange node="implementToolStatic" visibilityActive="true" visibilityInactive="false"/>
+        </attacherJoint>
+        <attacherJoint node="forageCutter" jointType="cutterHarvester" hardAttach="true" enableCollision="false" allowsLowering="false" canTurnOnImplement="false" forceSelectionOnAttach="false" allowsJointLimitMovement="true" rotLimitSpring="7500 7500 7500" rotLimitDamping="1000 1000 1000" transLimitSpring="7500 7500 7500" transLimitDamping="1000 1000 1000">
+            <schema position="0 1" rotation="0" invertX="false"/>
+            <attachSound template="attach01" linkNode="forageCutter"/>
+            <objectChange node="headerTool" visibilityActive="false" visibilityInactive="false"/>
+            <objectChange node="forageTool" visibilityActive="true" visibilityInactive="false"/>
+            <objectChange node="m1240Tool" visibilityActive="false" visibilityInactive="false"/>
+            <objectChange node="implementTool" visibilityActive="false" visibilityInactive="true"/>
+            <objectChange node="headerToolStatic" visibilityActive="true" visibilityInactive="true"/>
+            <objectChange node="forageToolStatic" visibilityActive="false" visibilityInactive="true"/>
+            <objectChange node="m1240ToolStatic" visibilityActive="true" visibilityInactive="true"/>
+            <objectChange node="implementToolStatic" visibilityActive="true" visibilityInactive="false"/>
+        </attacherJoint>
+        <attacherJoint node="attacherJointBack" jointType="implement" upperRotationOffset="0.16" moveTime="2.5" comboTime="1" canTurnOnImplement="false" allowsLowering="false">
+            <distanceToGround lower="0.32" upper="1.25"/>
+            <topArm baseNode="attacherJointBackArmTop" filename="$data/shared/assets/upperLinks/johnDeereUpperlink.i3d" zScale="-1" color="SHARED_BLACK1" secondPartUseMainColor="false"/>
+            <schema position="1 0" rotation="0" invertX="false"/>
+        </attacherJoint>
+        <attacherJoint node="cutter" jointType="cutter" hardAttach="true" enableCollision="false" allowsLowering="false" canTurnOnImplement="false" forceSelectionOnAttach="false" allowsJointLimitMovement="true" rotLimitSpring="7500 7500 7500" rotLimitDamping="1000 1000 1000" transLimitSpring="7500 7500 7500" transLimitDamping="1000 1000 1000">
+            <subType name="m1240"/>
+            <schema position="0 1" rotation="0" invertX="false"/>
+            <attachSound template="attach01" linkNode="cutter"/>
+            <objectChange node="headerTool" visibilityActive="false" visibilityInactive="false"/>
+            <objectChange node="forageTool" visibilityActive="false" visibilityInactive="false"/>
+            <objectChange node="m1240Tool" visibilityActive="true" visibilityInactive="false"/>
+            <objectChange node="implementTool" visibilityActive="false" visibilityInactive="true"/>
+            <objectChange node="headerToolStatic" visibilityActive="true" visibilityInactive="true"/>
+            <objectChange node="forageToolStatic" visibilityActive="true" visibilityInactive="true"/>
+            <objectChange node="m1240ToolStatic" visibilityActive="false" visibilityInactive="true"/>
+            <objectChange node="implementToolStatic" visibilityActive="true" visibilityInactive="false"/>
+        </attacherJoint>
+    </attacherJoints>
+
+    <animations>
+        <animation name="moveSupport">
+            <part node="supportHandle_zRot" startTime="0.0" endTime="2.5" startRot="0 0 0" endRot="720 0 0"/>
+            <part node="supportLeg" startTime="0.0" endTime="2.5" startTrans="0 0.08 0" endTrans="0 -0.46 0"/>
+        </animation>
+        <!-- Fluid Lift + Swing: t=1.0 (Unfolded/Loading) -> t=0.6 (Lifted off ground) -> t=0.0 (Swung forward lengthwise) -->
+        <animation name="foldingLift">
+            <part node="engineHood" startTime="0.01" endTime="1.0" startRot="0 0 0" endRot="0 0 45"/>
+            <part node="liftYRot" startTime="0.0" endTime="6.0" startRot="0 90 0" endRot="0 0 0"/>
+            <part node="liftLowerLinkXRot1" startTime="5.5" endTime="10.0" startRot="45 0 0" endRot="-60 0 0"/>
+            <part node="implementToolRot" startTime="5.5" endTime="10.0" startRot="0 0 0" endRot="60 0 0"/>
+            <sound template="hydraulicOpen01" startTime="0.01" endTime="9.9" volumeScale="0.9" pitchScale="1.05" fadeIn="0.1"/>
+        </animation>
+        <!-- Auto-Telescope Frame: 0.0 (Compact Short) -> 1.0 (+5.0m Extended) driven by AutoTelescopeSensor.lua -->
+        <!-- 3 floating cross-ribs fan out evenly like a telescoping ladder as the rear half extends -->
+        <animation name="telescopeFrame">
+            <part node="telescopeJoint" startTime="0.0" endTime="1.0" startTrans="0 0.78 0.35" endTrans="0 0.78 -4.65"/>
+            <part node="telescopeRib1"  startTime="0.0" endTime="1.0" startTrans="0 0.78 0.64" endTrans="0 0.78 -0.75"/>
+            <part node="telescopeRib2"  startTime="0.0" endTime="1.0" startTrans="0 0.78 0.50" endTrans="0 0.78 -2.05"/>
+            <part node="telescopeRib3"  startTime="0.0" endTime="1.0" startTrans="0 0.78 0.36" endTrans="0 0.78 -3.35"/>
+            <sound template="hydraulicOpen02" startTime="0.01" endTime="0.99" volumeScale="0.7" pitchScale="0.95" fadeIn="0.1"/>
+        </animation>
+        <animation name="gooseneckAutoLevel">
+            <part node="gooseneckElbowXRot" startTime="0.0" endTime="1.0" startRot="-15 0 0" endRot="15 0 0"/>
+            <part node="gooseneckCouplerXRot" startTime="0.0" endTime="1.0" startRot="15 0 0" endRot="-15 0 0"/>
+        </animation>
+    </animations>
+
+    <foldable>
+        <foldingConfigurations>
+            <foldingConfiguration name="$l10n_configuration_valueDefault" requiresPower="false">
+                <foldingParts startMoveDirection="-1">
+                    <foldingPart animationName="foldingLift" speedScale="1.0"/>
+                </foldingParts>
+            </foldingConfiguration>
+        </foldingConfigurations>
+    </foldable>
+
+    <cylindered>
+        <movingTools>
+            <movingTool node="gooseneckElbowXRot">
+                <inputAttacherJoint value="true"/>
+            </movingTool>
+            <movingTool node="telescopeJoint" playSound="true">
+                <componentJoint index="1"/>
+            </movingTool>
+            <movingTool node="liftYRot" playSound="true">
+                <dependentPart node="liftYRotCylinder"/>
+                <attacherJoint jointIndices="1 2 3 4"/>
+            </movingTool>
+            <movingTool node="liftLowerLinkXRot1" playSound="true">
+                <dependentPart node="liftCylinder"/>
+                <dependentPart node="liftUpperLinkArm"/>
+                <attacherJoint jointIndices="1 2 3 4"/>
+            </movingTool>
+            <movingTool node="implementToolRot">
+                <dependentPart node="liftUpperLinkArm"/>
+            </movingTool>
+        </movingTools>
+        <movingParts>
+            <movingPart node="liftYRotCylinder" referencePoint="liftYRotCylinder_ref" referenceFrame="liftYRotCylinder_ref">
+                <translatingPart node="liftYRotPunch"/>
+            </movingPart>
+            <movingPart node="liftCylinder" referencePoint="liftCylinder_ref" referenceFrame="liftCylinder_ref">
+                <translatingPart node="liftPunch"/>
+            </movingPart>
+            <movingPart node="liftUpperLinkArm" referencePoint="liftUpperLink_ref" referenceFrame="liftUpperLink_ref">
+                <translatingPart node="liftUpperLinkTopArm"/>
+            </movingPart>
+        </movingParts>
+    </cylindered>
+
+    <tensionBelts>
+        <tensionBeltsConfigurations>
+            <tensionBeltsConfiguration>
+                <tensionBelts linkNode="tensionBelts" jointNode="lizardSLT16S_rear_component2" maxEdgeLength="0.1" geometryBias="0.01" ratchetPosition="0.2" defaultOffset="0.1" defaultOffsetSide="0.1" defaultHeight="4" activationTrigger="beltActivationTrigger">
+                    <tensionBelt startNode="startPoint01" endNode="startPoint01End">
+                        <intersectionNode node="tensionBelt01Intersection01"/>
+                        <intersectionNode node="tensionBelt01Intersection02"/>
+                        <intersectionNode node="tensionBelt01Intersection03"/>
+                        <intersectionNode node="tensionBelt01Intersection04"/>
+                    </tensionBelt>
+                    <tensionBelt startNode="startPoint02" endNode="startPoint02End">
+                        <intersectionNode node="tensionBelt02Intersection01"/>
+                        <intersectionNode node="tensionBelt02Intersection02"/>
+                        <intersectionNode node="tensionBelt02Intersection03"/>
+                        <intersectionNode node="tensionBelt02Intersection04"/>
+                    </tensionBelt>
+                    <tensionBelt startNode="startPoint03" endNode="startPoint03End">
+                        <intersectionNode node="tensionBelt03Intersection01"/>
+                        <intersectionNode node="tensionBelt03Intersection02"/>
+                        <intersectionNode node="tensionBelt03Intersection03"/>
+                        <intersectionNode node="tensionBelt03Intersection04"/>
+                    </tensionBelt>
+                    <tensionBelt startNode="startPoint04" endNode="startPoint04End">
+                        <intersectionNode node="tensionBelt04Intersection01"/>
+                        <intersectionNode node="tensionBelt04Intersection02"/>
+                        <intersectionNode node="tensionBelt04Intersection03"/>
+                        <intersectionNode node="tensionBelt04Intersection04"/>
+                    </tensionBelt>
+                    <sounds>
+                        <addBelt template="beltOpen"/>
+                        <removeBelt template="beltClose"/>
+                    </sounds>
+                </tensionBelts>
+            </tensionBeltsConfiguration>
+        </tensionBeltsConfigurations>
+    </tensionBelts>
+
+    <foliageBending>
+        <bendingNode minX="-1.6" maxX="1.6" minZ="-5.5" maxZ="5.6" yOffset="0.5"/>
+    </foliageBending>
+
+    <ai>
+        <supportsAIJobs value="false"/>
+        <allowfolding value="false"/>
+        <agentAttachment jointNode="semiTrailerCar" rotCenterWheelIndices="1 2" width="3.2" height="2.4" length="11.5" lengthOffset="0.1" blockTurnBackward="true" minTurningRadius="35"/>
+    </ai>
+
+    <baseColorConfigurations useDefaultColors="true" defaultColorIndex="7" defaultColorMaterialTemplateName="calibratedPaint" price="0" title="$l10n_title_mainFrameColor">
+        <material materialSlotName="body_mat"/>
+    </baseColorConfigurations>
+
+    <designColorConfigurations useDefaultColors="true" defaultColorIndex="13" defaultColorMaterialTemplateName="calibratedPaint" price="0" title="$l10n_title_accentColor">
+        <material materialSlotName="body2_mat"/>
+    </designColorConfigurations>
+
+    <rimColorConfigurations useDefaultColors="true">
+        <rimColorConfiguration materialTemplateName="RIM_CONFIGURATION_CHROME" price="1000"/>
+        <rimColorConfiguration materialTemplateName="RIM_DEFAULT"/>
+    </rimColorConfigurations>
+
+    <wearable wearDuration="480" workMultiplier="5" fieldMultiplier="2"/>
+    <washable dirtDuration="500" washDuration="1" workMultiplier="3" fieldMultiplier="2"/>
+
+    <i3dMappings>
+        <i3dMapping id="lizardSLT16S_front_component1" node="0>"/>
+        <i3dMapping id="collisions_front" node="0>0"/>
+        <i3dMapping id="col_frontRailLeft" node="0>0|0"/>
+        <i3dMapping id="col_frontRailRight" node="0>0|1"/>
+        <i3dMapping id="frontFrame_vis_group" node="0>1"/>
+        <i3dMapping id="centerRodFixedGuide1_vis" node="0>1|0"/>
+        <i3dMapping id="centerRodFixedGuide2_vis" node="0>1|1"/>
+        <i3dMapping id="centerTelescopeRod_vis" node="0>1|2"/>
+        <i3dMapping id="frontDotStripes" node="0>1|3"/>
+        <i3dMapping id="frontDotStripes_vis" node="0>1|3|0"/>
+        <i3dMapping id="frontExtinguisherMount" node="0>1|4"/>
+        <i3dMapping id="frontExtinguisherGauge_vis" node="0>1|4|0"/>
+        <i3dMapping id="frontExtinguisherHardware_vis" node="0>1|4|1"/>
+        <i3dMapping id="frontExtinguisherHoseFitting_vis" node="0>1|4|2"/>
+        <i3dMapping id="frontExtinguisherHose_vis" node="0>1|4|3"/>
+        <i3dMapping id="frontExtinguisherLabel_vis" node="0>1|4|4"/>
+        <i3dMapping id="frontExtinguisherTrim_vis" node="0>1|4|5"/>
+        <i3dMapping id="frontExtinguisherValve_vis" node="0>1|4|6"/>
+        <i3dMapping id="frontExtinguisher_vis" node="0>1|4|7"/>
+        <i3dMapping id="frontFrame_vis" node="0>1|5"/>
+        <i3dMapping id="frontLights" node="0>1|6"/>
+        <i3dMapping id="lightAmber1" node="0>1|6|0"/>
+        <i3dMapping id="lightAmber2" node="0>1|6|1"/>
+        <i3dMapping id="frontValveFittings_vis" node="0>1|7"/>
+        <i3dMapping id="frontValveHoses_vis" node="0>1|8"/>
+        <i3dMapping id="gooseneckHitch" node="0>1|9"/>
+        <i3dMapping id="electric" node="0>1|9|0"/>
+        <i3dMapping id="electric_detached" node="0>1|9|1"/>
+        <i3dMapping id="electric_detached_vis" node="0>1|9|1|0"/>
+        <i3dMapping id="gooseneckDecals_vis" node="0>1|9|2"/>
+        <i3dMapping id="gooseneckElbowPins_vis" node="0>1|9|3"/>
+        <i3dMapping id="gooseneckElbowXRot" node="0>1|9|4"/>
+        <i3dMapping id="gooseneckCouplerXRot" node="0>1|9|4|0"/>
+        <i3dMapping id="gooseneckBarrel_vis" node="0>1|9|4|0|0"/>
+        <i3dMapping id="gooseneckTransxY" node="0>1|9|4|0|1"/>
+        <i3dMapping id="gooseneckReceiver" node="0>1|9|4|0|1|0"/>
+        <i3dMapping id="gooseneckCoupler_vis" node="0>1|9|4|0|1|0|0"/>
+        <i3dMapping id="semiTrailerCar" node="0>1|9|4|0|1|0|1"/>
+        <i3dMapping id="kingPinHitch" node="0>1|9|4|0|1|1"/>
+        <i3dMapping id="kingPin_vis" node="0>1|9|4|0|1|1|0"/>
+        <i3dMapping id="semiTrailer" node="0>1|9|4|0|1|1|1"/>
+        <i3dMapping id="gooseneckFrontPins_vis" node="0>1|9|4|1"/>
+        <i3dMapping id="gooseneckNoseArm_vis" node="0>1|9|4|2"/>
+        <i3dMapping id="gooseneckLockPins_vis" node="0>1|9|5"/>
+        <i3dMapping id="gooseneckNeck_vis" node="0>1|9|6"/>
+        <i3dMapping id="hydraulicLeverBoot1_vis" node="0>1|10"/>
+        <i3dMapping id="hydraulicLeverBoot2_vis" node="0>1|11"/>
+        <i3dMapping id="hydraulicLeverBoot3_vis" node="0>1|12"/>
+        <i3dMapping id="hydraulicLeverBoot4_vis" node="0>1|13"/>
+        <i3dMapping id="hydraulicValveKnobs_vis" node="0>1|14"/>
+        <i3dMapping id="hydraulicValveLevers_vis" node="0>1|15"/>
+        <i3dMapping id="hydraulicValvesBracket_vis" node="0>1|16"/>
+        <i3dMapping id="hydraulicValves_vis" node="0>1|17"/>
+        <i3dMapping id="innerSlideRails_vis" node="0>1|18"/>
+        <i3dMapping id="railSensorStrip_vis" node="0>1|19"/>
+        <i3dMapping id="sensorPodBody_vis" node="0>1|20"/>
+        <i3dMapping id="sensorPodGlow_vis" node="0>1|21"/>
+        <i3dMapping id="supportCrankBearing_vis" node="0>1|22"/>
+        <i3dMapping id="supportCrankBolts_vis" node="0>1|23"/>
+        <i3dMapping id="supportMain" node="0>1|24"/>
+        <i3dMapping id="supportHandle_zRot" node="0>1|24|0"/>
+        <i3dMapping id="supportHandleGrip_vis" node="0>1|24|0|0"/>
+        <i3dMapping id="supportHandle_vis" node="0>1|24|0|1"/>
+        <i3dMapping id="supportHousing_vis" node="0>1|24|1"/>
+        <i3dMapping id="supportLeg" node="0>1|24|2"/>
+        <i3dMapping id="col_leg" node="0>1|24|2|0"/>
+        <i3dMapping id="supportLeg_vis" node="0>1|24|2|1"/>
+        <i3dMapping id="telescopeRib1" node="0>1|25"/>
+        <i3dMapping id="telescopeRib1_pad_vis" node="0>1|25|0"/>
+        <i3dMapping id="telescopeRib1_vis" node="0>1|25|1"/>
+        <i3dMapping id="telescopeRib2" node="0>1|26"/>
+        <i3dMapping id="telescopeRib2_pad_vis" node="0>1|26|0"/>
+        <i3dMapping id="telescopeRib2_vis" node="0>1|26|1"/>
+        <i3dMapping id="telescopeRib3" node="0>1|27"/>
+        <i3dMapping id="telescopeRib3_pad_vis" node="0>1|27|0"/>
+        <i3dMapping id="telescopeRib3_vis" node="0>1|27|1"/>
+        <i3dMapping id="telescopeJoint" node="0>2"/>
+        <i3dMapping id="lizardSLT16S_rear_component2" node="1>"/>
+        <i3dMapping id="collisions_rear" node="1>0"/>
+        <i3dMapping id="col_fenderLeft" node="1>0|0"/>
+        <i3dMapping id="col_fenderRight" node="1>0|1"/>
+        <i3dMapping id="col_rearRailLeft" node="1>0|2"/>
+        <i3dMapping id="col_rearRailRight" node="1>0|3"/>
+        <i3dMapping id="rearFrame_vis_group" node="1>1"/>
+        <i3dMapping id="adapterRackHardware_vis" node="1>1|0"/>
+        <i3dMapping id="adapterRackPads_vis" node="1>1|1"/>
+        <i3dMapping id="adapterRack_vis" node="1>1|2"/>
+        <i3dMapping id="collarSensorGlow_vis" node="1>1|3"/>
+        <i3dMapping id="curvedSwingTrack_vis" node="1>1|4"/>
+        <i3dMapping id="engineBlock_vis" node="1>1|5"/>
+        <i3dMapping id="engineChrome_vis" node="1>1|6"/>
+        <i3dMapping id="engineHood" node="1>1|7"/>
+        <i3dMapping id="engineHoodBack_vis" node="1>1|7|0"/>
+        <i3dMapping id="engineHoodHingeBoltsMoving_vis" node="1>1|7|1"/>
+        <i3dMapping id="engineHoodHingesMoving_vis" node="1>1|7|2"/>
+        <i3dMapping id="engineHood_vis" node="1>1|7|3"/>
+        <i3dMapping id="engineHoodHingePins_vis" node="1>1|8"/>
+        <i3dMapping id="engineHoodHingesFixed_vis" node="1>1|9"/>
+        <i3dMapping id="engineHoodRubberStops_vis" node="1>1|10"/>
+        <i3dMapping id="engineTrim_vis" node="1>1|11"/>
+        <i3dMapping id="fendersDual" node="1>1|12"/>
+        <i3dMapping id="fendersDual_vis" node="1>1|12|0"/>
+        <i3dMapping id="mudflaps_vis" node="1>1|12|1"/>
+        <i3dMapping id="wheelChock01" node="1>1|12|2"/>
+        <i3dMapping id="wheelChock02" node="1>1|12|3"/>
+        <i3dMapping id="wheelChockBox_vis" node="1>1|12|4"/>
+        <i3dMapping id="forageToolStatic" node="1>1|13"/>
+        <i3dMapping id="forageToolStaticChrome_vis" node="1>1|13|0"/>
+        <i3dMapping id="forageToolStaticGalv_vis" node="1>1|13|1"/>
+        <i3dMapping id="forageToolStatic_vis" node="1>1|13|2"/>
+        <i3dMapping id="headerToolStatic" node="1>1|14"/>
+        <i3dMapping id="headerToolStaticChrome_vis" node="1>1|14|0"/>
+        <i3dMapping id="headerToolStaticGalv_vis" node="1>1|14|1"/>
+        <i3dMapping id="headerToolStaticRubber_vis" node="1>1|14|2"/>
+        <i3dMapping id="headerToolStatic_vis" node="1>1|14|3"/>
+        <i3dMapping id="hydraulicPowerPack_vis" node="1>1|15"/>
+        <i3dMapping id="implementToolStatic" node="1>1|16"/>
+        <i3dMapping id="implementToolStaticChrome_vis" node="1>1|16|0"/>
+        <i3dMapping id="implementToolStatic_vis" node="1>1|16|1"/>
+        <i3dMapping id="licensePlateBack" node="1>1|17"/>
+        <i3dMapping id="liftYRot" node="1>1|18"/>
+        <i3dMapping id="liftTurretBody" node="1>1|18|0"/>
+        <i3dMapping id="hydraulicTankBands_vis" node="1>1|18|0|0"/>
+        <i3dMapping id="hydraulicTankDetail_vis" node="1>1|18|0|1"/>
+        <i3dMapping id="hydraulicTankFilterHead_vis" node="1>1|18|0|2"/>
+        <i3dMapping id="hydraulicTankFilter_vis" node="1>1|18|0|3"/>
+        <i3dMapping id="hydraulicTank_vis" node="1>1|18|0|4"/>
+        <i3dMapping id="liftCenterMast_vis" node="1>1|18|0|5"/>
+        <i3dMapping id="liftCylinder" node="1>1|18|0|6"/>
+        <i3dMapping id="liftCylinderHardware_vis" node="1>1|18|0|6|0"/>
+        <i3dMapping id="liftCylinder_vis" node="1>1|18|0|6|1"/>
+        <i3dMapping id="liftPunch" node="1>1|18|0|6|2"/>
+        <i3dMapping id="liftPunch_vis" node="1>1|18|0|6|2|0"/>
+        <i3dMapping id="liftLowerLinkXRot1" node="1>1|18|0|7"/>
+        <i3dMapping id="implementToolRot" node="1>1|18|0|7|0"/>
+        <i3dMapping id="attacherJointBack" node="1>1|18|0|7|0|0"/>
+        <i3dMapping id="cutter" node="1>1|18|0|7|0|1"/>
+        <i3dMapping id="forageCutter" node="1>1|18|0|7|0|2"/>
+        <i3dMapping id="forageTool" node="1>1|18|0|7|0|3"/>
+        <i3dMapping id="forageCradle_vis" node="1>1|18|0|7|0|3|0"/>
+        <i3dMapping id="headerTool" node="1>1|18|0|7|0|4"/>
+        <i3dMapping id="headerCradle_vis" node="1>1|18|0|7|0|4|0"/>
+        <i3dMapping id="implementTool" node="1>1|18|0|7|0|5"/>
+        <i3dMapping id="attacherJointBackArmTop" node="1>1|18|0|7|0|5|0"/>
+        <i3dMapping id="implementHookLeft" node="1>1|18|0|7|0|5|1"/>
+        <i3dMapping id="implementHookLeftChrome_vis" node="1>1|18|0|7|0|5|1|0"/>
+        <i3dMapping id="implementHookLeft_vis" node="1>1|18|0|7|0|5|1|1"/>
+        <i3dMapping id="implementHookRight" node="1>1|18|0|7|0|5|2"/>
+        <i3dMapping id="implementHookRightChrome_vis" node="1>1|18|0|7|0|5|2|0"/>
+        <i3dMapping id="implementHookRight_vis" node="1>1|18|0|7|0|5|2|1"/>
+        <i3dMapping id="implementQuickHitchPins_vis" node="1>1|18|0|7|0|5|3"/>
+        <i3dMapping id="implementQuickHitch_vis" node="1>1|18|0|7|0|5|4"/>
+        <i3dMapping id="liftUpperLink_ref" node="1>1|18|0|7|0|6"/>
+        <i3dMapping id="m1240Tool" node="1>1|18|0|7|0|7"/>
+        <i3dMapping id="m1240Adapter_vis" node="1>1|18|0|7|0|7|0"/>
+        <i3dMapping id="liftCylinder_ref" node="1>1|18|0|7|1"/>
+        <i3dMapping id="liftLowerArms_vis" node="1>1|18|0|7|2"/>
+        <i3dMapping id="liftSwingBoom_vis" node="1>1|18|0|8"/>
+        <i3dMapping id="liftTurretPins_vis" node="1>1|18|0|9"/>
+        <i3dMapping id="liftUpperLinkArm" node="1>1|18|0|10"/>
+        <i3dMapping id="liftUpperLinkHardware_vis" node="1>1|18|0|10|0"/>
+        <i3dMapping id="liftUpperLinkTopArm" node="1>1|18|0|10|1"/>
+        <i3dMapping id="liftUpperLinkRod_vis" node="1>1|18|0|10|1|0"/>
+        <i3dMapping id="liftUpperLink_vis" node="1>1|18|0|10|2"/>
+        <i3dMapping id="liftYRotCylinder_ref" node="1>1|18|0|11"/>
+        <i3dMapping id="rearSensorBody_vis" node="1>1|18|0|12"/>
+        <i3dMapping id="rearSensorGlow_vis" node="1>1|18|0|13"/>
+        <i3dMapping id="turntableHoseFittings_vis" node="1>1|18|0|14"/>
+        <i3dMapping id="turntableHoses_vis" node="1>1|18|0|15"/>
+        <i3dMapping id="liftYRotCylinder" node="1>1|19"/>
+        <i3dMapping id="liftYRotCylinderHardware_vis" node="1>1|19|0"/>
+        <i3dMapping id="liftYRotCylinder_vis" node="1>1|19|1"/>
+        <i3dMapping id="liftYRotPunch" node="1>1|19|2"/>
+        <i3dMapping id="liftYRotPunch_vis" node="1>1|19|2|0"/>
+        <i3dMapping id="liftYRotCylinderMount_vis" node="1>1|20"/>
+        <i3dMapping id="m1240ToolStatic" node="1>1|21"/>
+        <i3dMapping id="m1240ToolStaticChrome_vis" node="1>1|21|0"/>
+        <i3dMapping id="m1240ToolStaticGalv_vis" node="1>1|21|1"/>
+        <i3dMapping id="m1240ToolStatic_vis" node="1>1|21|2"/>
+        <i3dMapping id="powerPackSoundNode" node="1>1|22"/>
+        <i3dMapping id="rearBeacons" node="1>1|23"/>
+        <i3dMapping id="lightsBeacon3" node="1>1|23|0"/>
+        <i3dMapping id="lightsBeacon4" node="1>1|23|1"/>
+        <i3dMapping id="rearDotStripes" node="1>1|24"/>
+        <i3dMapping id="rearDotStripes_vis" node="1>1|24|0"/>
+        <i3dMapping id="rearFrame_vis" node="1>1|25"/>
+        <i3dMapping id="rearHydraulicLines_vis" node="1>1|26"/>
+        <i3dMapping id="rearLights" node="1>1|27"/>
+        <i3dMapping id="backLightsHigh1" node="1>1|27|0"/>
+        <i3dMapping id="backLightsHigh2" node="1>1|27|1"/>
+        <i3dMapping id="lightAmber3" node="1>1|27|2"/>
+        <i3dMapping id="lightAmber4" node="1>1|27|3"/>
+        <i3dMapping id="lightAmber5" node="1>1|27|4"/>
+        <i3dMapping id="lightAmber6" node="1>1|27|5"/>
+        <i3dMapping id="lightOvalLeft" node="1>1|27|6"/>
+        <i3dMapping id="lightOvalRight" node="1>1|27|7"/>
+        <i3dMapping id="lightRed1" node="1>1|27|8"/>
+        <i3dMapping id="lightRed2" node="1>1|27|9"/>
+        <i3dMapping id="lightRed3" node="1>1|27|10"/>
+        <i3dMapping id="plateNumberLight" node="1>1|27|11"/>
+        <i3dMapping id="turnLightLeftBack" node="1>1|27|12"/>
+        <i3dMapping id="turnLightRightBack" node="1>1|27|13"/>
+        <i3dMapping id="swingTrackBolts_vis" node="1>1|28"/>
+        <i3dMapping id="telescopeJointRear" node="1>1|29"/>
+        <i3dMapping id="telescopeLockChrome_vis" node="1>1|30"/>
+        <i3dMapping id="telescopeLockCyls_vis" node="1>1|31"/>
+        <i3dMapping id="telescopeLockHardware_vis" node="1>1|32"/>
+        <i3dMapping id="tensionBelts" node="1>1|33"/>
+        <i3dMapping id="beltActivationTrigger" node="1>1|33|0"/>
+        <i3dMapping id="startPoint01" node="1>1|33|1"/>
+        <i3dMapping id="startPoint01End" node="1>1|33|1|0"/>
+        <i3dMapping id="tensionBelt01Intersection01" node="1>1|33|1|1"/>
+        <i3dMapping id="tensionBelt01Intersection02" node="1>1|33|1|2"/>
+        <i3dMapping id="tensionBelt01Intersection03" node="1>1|33|1|3"/>
+        <i3dMapping id="tensionBelt01Intersection04" node="1>1|33|1|4"/>
+        <i3dMapping id="startPoint02" node="1>1|33|2"/>
+        <i3dMapping id="startPoint02End" node="1>1|33|2|0"/>
+        <i3dMapping id="tensionBelt02Intersection01" node="1>1|33|2|1"/>
+        <i3dMapping id="tensionBelt02Intersection02" node="1>1|33|2|2"/>
+        <i3dMapping id="tensionBelt02Intersection03" node="1>1|33|2|3"/>
+        <i3dMapping id="tensionBelt02Intersection04" node="1>1|33|2|4"/>
+        <i3dMapping id="startPoint03" node="1>1|33|3"/>
+        <i3dMapping id="startPoint03End" node="1>1|33|3|0"/>
+        <i3dMapping id="tensionBelt03Intersection01" node="1>1|33|3|1"/>
+        <i3dMapping id="tensionBelt03Intersection02" node="1>1|33|3|2"/>
+        <i3dMapping id="tensionBelt03Intersection03" node="1>1|33|3|3"/>
+        <i3dMapping id="tensionBelt03Intersection04" node="1>1|33|3|4"/>
+        <i3dMapping id="startPoint04" node="1>1|33|4"/>
+        <i3dMapping id="startPoint04End" node="1>1|33|4|0"/>
+        <i3dMapping id="tensionBelt04Intersection01" node="1>1|33|4|1"/>
+        <i3dMapping id="tensionBelt04Intersection02" node="1>1|33|4|2"/>
+        <i3dMapping id="tensionBelt04Intersection03" node="1>1|33|4|3"/>
+        <i3dMapping id="tensionBelt04Intersection04" node="1>1|33|4|4"/>
+        <i3dMapping id="wheels" node="1>1|34"/>
+        <i3dMapping id="suspensionHardware_vis" node="1>1|34|0"/>
+        <i3dMapping id="tandemAxles_vis" node="1>1|34|1"/>
+        <i3dMapping id="wheelLeftFront" node="1>1|34|2"/>
+        <i3dMapping id="wheelLeftRear" node="1>1|34|3"/>
+        <i3dMapping id="wheelRightFront" node="1>1|34|4"/>
+        <i3dMapping id="wheelRightRear" node="1>1|34|5"/>
+    </i3dMappings>
+</vehicle>
