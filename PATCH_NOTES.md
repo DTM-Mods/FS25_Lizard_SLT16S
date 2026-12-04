@@ -1,3 +1,26 @@
+# 1.2.2.0 - 2026-12-04 - Tongue rework, LiDAR and hood timing
+
+- Ball / Pin tongue: one welded frame with rounded seams and a tapered nose; straight tongue tube lengthened so the A-frame starts about 1.45 m behind the hitch (tractor rear wheels no longer clip it in tight turns).
+- Real safety chains with interlocking links.
+- Fixed flickering (z-fighting) where the tongue met the coupler and at the end of the support-stand crank grip.
+- LiDAR pod stays up and strobing the whole time the lift is unfolded; both pods are dark (black lens) when not in use; strobe flash brighter.
+- Power-pack hood opens before the lift starts moving and closes only after the lift is completely folded (fold sequence now 11 s; auto-telescope timing adjusted to match).
+
+Untested in game. Lua syntax, telescope/gooseneck regression tests and simulated pod sequences pass.
+
+# 1.2.1.0 - 2026-12-04 - Fix shop freeze
+
+- Fix an endless error loop that froze the game in the shop: when a preview trailer was removed before it finished loading, the strap clean-up crashed on missing lists, the removal never completed and the game retried every frame (HeaderStrapLock.lua deleteStraps).
+
+# 1.2.0.0 - 2026-12-04 - Ball / pin hitch option and LiDAR strobe
+
+- New shop option "Hitch": Gooseneck / Kingpin (default, free) or Ball / Pin Hitch (+$1,200).
+- Ball / Pin Hitch replaces the whole gooseneck with an A-frame tongue, ball coupler and safety chains; hooks to pickup balls (trailerCar), tractor low hitches (trailerLow) and pin hitches (trailer). The fire extinguisher sits on the left tongue leg, and the electric cable has its own coil and hose point on the tongue.
+- Ball / Pin version: the LiDAR pod sits on a round post in the support-stand housing; it rises 0.45 m while loading/unloading (X fold/swing or frame telescoping) and slides back down 1.5 s after movement stops.
+- Both versions: the pod gives a faint cyan strobe while in use (rapid ~12 Hz flicker).
+
+Untested in game. Lua syntax and a simulated fold sequence (lift, strobe, drop) pass; XML parses; all new nodes are mapped. Source only; no ZIP.
+
 # 1.1.4.0 - 2026-12-03 - Fully retract the empty trailer
 
 - Retract the empty trailer to its shortest length, with the sliding ribs fully stacked.

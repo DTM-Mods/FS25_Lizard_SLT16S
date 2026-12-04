@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<modDesc descVersion="108" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
-    <author>Custom Build</author>
-    <version>1.1.4.0</version>
+<modDesc descVersion="116" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://validation.gdn.giants-software.com/xml/fs25/modDesc.xsd">
+    <author>PropaineX</author>
+    <version>1.2.2.0</version>
     <title>
         <en>Lizard SLT 16G-X Auto-Telescope</en>
     </title>
@@ -12,7 +12,8 @@ Features:
 - Price: $18,500
 - Smart LiDAR Auto-Telescope Chassis (Compact Short -> +5.0m Extended automatically on fold)
 - 2-Component Physics Telescoping Frame (wheels, fenders, and lift arm slide smoothly with the rear half)
-- Height-adjustable Gooseneck Ball & 5th-Wheel Kingpin Hitch
+- Hitch option in the shop: Gooseneck Ball & 5th-Wheel Kingpin, or Ball / Pin Hitch tongue (pickup ball, tractor low hitch and pin hitch)
+- LiDAR pod with a faint strobe while loading; on the Ball / Pin version it rises out of the support stand while loading
 - Swing-out Hydraulic 3-Point & Header Self-Loading Lift Arm
 - Auto-swapping Combine Header, Forage Header, and 3-Point Quick-Hitch Cradles
 - Continental HybridTrac HD3 & CrossTrac HD3 Tire Options
@@ -33,12 +34,14 @@ Features:
         <specialization name="autoTelescopeSensor" className="AutoTelescopeSensor" filename="scripts/AutoTelescopeSensor.lua"/>
         <specialization name="headerStrapLock" className="HeaderStrapLock" filename="scripts/HeaderStrapLock.lua"/>
         <specialization name="powerPackSound" className="PowerPackSound" filename="scripts/PowerPackSound.lua"/>
+        <specialization name="sensorPod" className="SensorPod" filename="scripts/SensorPod.lua"/>
     </specializations>
     <vehicleTypes>
         <type name="lizardSLT16S" parent="trailer" className="Vehicle" filename="$dataS/scripts/vehicles/Vehicle.lua">
             <specialization name="autoTelescopeSensor"/>
             <specialization name="headerStrapLock"/>
             <specialization name="powerPackSound"/>
+            <specialization name="sensorPod"/>
         </type>
     </vehicleTypes>
 </modDesc>

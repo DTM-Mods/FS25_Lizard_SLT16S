@@ -54,6 +54,7 @@ function AutoTelescopeSensor.initSpecialization()
     schema:register(XMLValueType.FLOAT,  "vehicle.autoTelescopeSensor#maxExtension", "Maximum telescoping extension in meters", 5.0)
     schema:register(XMLValueType.FLOAT,  "vehicle.autoTelescopeSensor#clearanceMargin", "Extra clearance margin in meters", 0.5)
     schema:register(XMLValueType.FLOAT,  "vehicle.autoTelescopeSensor#swingStartFoldTime", "Fold time where swing & telescope starts", 0.60)
+    schema:register(XMLValueType.FLOAT,  "vehicle.autoTelescopeSensor#swingEndFoldTime", "Fold time where swing & telescope are complete (hood segment below it)", 0.0)
     schema:register(XMLValueType.FLOAT,  "vehicle.autoTelescopeSensor#smoothSpeed", "Smoothing speed (normalized units/sec)", 0.35)
     schema:setXMLSpecializationType()
 
@@ -88,6 +89,7 @@ function AutoTelescopeSensor:onLoad(savegame)
     spec.maxExtension       = self.xmlFile:getValue(key .. "#maxExtension", 5.0)
     spec.clearanceMargin    = self.xmlFile:getValue(key .. "#clearanceMargin", 0.5)
     spec.swingStartFoldTime = self.xmlFile:getValue(key .. "#swingStartFoldTime", 0.60)
+    spec.swingEndFoldTime   = self.xmlFile:getValue(key .. "#swingEndFoldTime", 0.0)
     spec.smoothSpeed        = self.xmlFile:getValue(key .. "#smoothSpeed", 0.35)
 
     spec.detectedSpan       = 0.0
@@ -379,10 +381,12 @@ function AutoTelescopeSensor:onUpdate(dt, isActiveForInput, isActiveForInputIgno
     --   foldTime = 0.6 -> Implement lifted off ground, beginning 90-deg swing forward
     --   foldTime = 0.0 -> Fully folded (transport position, implement lengthwise on bed)
     local foldTime = self:getFoldAnimTime()
-    local swingStart = math.max(spec.swingStartFoldTime, 0.05)
+    local swingEnd = clamp(spec.swingEndFoldTime or 0.0, 0.0, 0.9)
+    local swingStart = math.max(spec.swingStartFoldTime, swingEnd + 0.05)
 
-    -- Swing progress: 0.0 while unfolded/lifting, smoothly ramps 0.0 -> 1.0 as arm swings forward
-    local swingProgress = clamp((swingStart - foldTime) / swingStart, 0.0, 1.0)
+    -- Swing progress: 0.0 while unfolded/lifting, smoothly ramps 0.0 -> 1.0 as arm swings forward,
+    -- complete at swingEnd (below that only the power-pack hood moves)
+    local swingProgress = clamp((swingStart - foldTime) / (swingStart - swingEnd), 0.0, 1.0)
 
     -- Target normalized extension (0..1) scaled by detected implement length AND swing progress
     local maxTargetNorm = (spec.maxExtension > 0) and (spec.targetExtension / spec.maxExtension) or 0.0

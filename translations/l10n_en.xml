@@ -9,6 +9,7 @@
         <text name="config_hybridTrac" text="HybridTrac HD3 (Tandem)"/>
         <text name="config_crossTrac" text="CrossTrac HD3 (Tandem)"/>
         <text name="config_gooseneck" text="Gooseneck / Kingpin"/>
+        <text name="config_ballHitch" text="Ball / Pin Hitch"/>
         <text name="action_headerStrapLock" text="Strap down cargo"/>
         <text name="action_headerStrapUnlock" text="Remove cargo straps"/>
         <text name="warning_headerStrapLocked" text="Cargo is strapped down. Remove the straps before detaching."/>

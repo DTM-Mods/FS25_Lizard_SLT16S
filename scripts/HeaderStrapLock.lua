@@ -404,12 +404,13 @@ function HeaderStrapLock.deleteStraps(self)
         return
     end
 
-    for _, shape in ipairs(spec.strapShapes) do
+    -- A shop preview can be deleted before onLoad ran: the lists may not exist yet.
+    for _, shape in ipairs(spec.strapShapes or {}) do
         if entityExists(shape) then
             delete(shape)
         end
     end
-    for _, root in ipairs(spec.strapRoots) do
+    for _, root in ipairs(spec.strapRoots or {}) do
         if entityExists(root) then
             delete(root)
         end
