@@ -1,3 +1,16 @@
+# 1.2.5.0 - 2026-12-04 - Centre rod set can never pass through itself
+
+- The red swing ram no longer clips through the black swing carriage beam. The beam sweeps over the ram, so the ram and its base mount now run under it (centre Y 0.835, was 0.94). The grease fittings moved to the side of the ram and the base pin was shortened. A Blender sweep check over 0-90 deg in 5 deg steps finds no overlap between the ram, rod or hardware and any other part.
+- The centre rod can no longer pass through its guides, ribs or barrel. The barrel now rides on the front frame, moved by the same telescope animation as the ribs, and the rod is fixed straight. They are one rigid set, so they stay aligned whatever the physics does to the rear half. The old rod aiming (1.2.3.0) followed the rear half and swung the rod out of the guides, so it has been removed.
+
+# 1.2.4.0 - 2026-12-04 - Tight telescope fit, solid centre section, black rod caps
+
+- Inner sliding rails are now 0.184 x 0.224 m in the 0.19 x 0.23 m sleeve, about 3 mm per side (was 7.5 mm).
+- The wear-shoe collar at the telescope mouth has a 0.189 x 0.229 m bore that fits around the rail (was a 0.238 x 0.278 m hole). Rib sleeves, rail sensor strip and index bosses were resized to clear it.
+- New collisions for the inner rails (full length, including the part exposed when extended), the front deck, the centre rod and the rear barrel. You can no longer walk through the centre section.
+- Fixed the flicker where the centre tube seemed to bend or pass through itself depending on where you stood (z-fighting from gaps of 1-2 mm). The barrel bore is now 56 mm round the 48 mm rod (was 50), the guide and rib bores are 58 mm (was 52), the wiper ring is 55 mm (was 49), and the outer sleeve now ends inside the collar instead of overlapping its bore.
+- The centre rod's end caps, collars and bolts are now black, separate from the chrome rod.
+
 # 1.2.3.0 - 2026-12-04 - Centre rod can no longer leave its barrel
 
 - LiDAR strobe easier to see: bright white flash at 8 Hz (was faint cyan at 12 Hz).
