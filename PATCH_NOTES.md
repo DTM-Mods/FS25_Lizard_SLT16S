@@ -1,3 +1,11 @@
+# 1.2.3.0 - 2026-12-04 - Centre rod can no longer leave its barrel
+
+- LiDAR strobe easier to see: bright white flash at 8 Hz (was faint cyan at 12 Hz).
+- Gooseneck LiDAR pod now rises 0.20 m (about 8 in) on a round post out of the neck while active, and lowers when the lift is folded.
+- The chrome centre telescope rod is now re-aimed every frame into its barrel on the rear half (base-game Cylindered movingPart, isActiveDirty), so flex or drift between the two frame halves can no longer put it outside the tube. Spec: specs/002-center-rod-tracking.
+
+Untested in game. Rod world geometry unchanged at rest (verified in Blender); XML and mappings pass.
+
 # 1.2.2.0 - 2026-12-04 - Tongue rework, LiDAR and hood timing
 
 - Ball / Pin tongue: one welded frame with rounded seams and a tapered nose; straight tongue tube lengthened so the A-frame starts about 1.45 m behind the hitch (tractor rear wheels no longer clip it in tight turns).

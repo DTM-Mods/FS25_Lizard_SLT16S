@@ -63,9 +63,9 @@ A-frame tongue that connects to a pickup ball, a tractor low hitch or a tractor 
 ### User Story 3 - LiDAR pod shows the sensor working (Priority: P2)
 
 The LiDAR pod shows when the auto-length sensor is working. It is dark when not in use. While the lift is
-unfolded, or the fold or telescope is moving, it glows and gives a faint, visible strobe (about 12 Hz). On
-the Ball / Pin version, the pod also rises 0.45 m on a round post out of the support-stand housing, and
-lowers again after folding.
+unfolded, or the fold or telescope is moving, it glows and gives a faint, visible strobe (about 12 Hz). The pod
+also rises on a round post and lowers again after folding: 0.45 m out of the support-stand housing on the
+Ball / Pin version, and 0.20 m out of the neck on the Gooseneck version (added in 1.2.3.0).
 
 **Why this priority**: It gives feedback and character, but loading works without it.
 

@@ -10,8 +10,8 @@ SensorPod = {}
 SensorPod.SPEC_NAME = "spec_" .. g_currentModName .. ".sensorPod"
 
 SensorPod.HOLD_TIME = 1500      -- ms the pod stays "in use" after movement stops
-SensorPod.STROBE_PERIOD = 84    -- ms per flash cycle (~12 Hz rapid strobe)
-SensorPod.STROBE_ON = 42        -- ms each flash lasts (half the cycle)
+SensorPod.STROBE_PERIOD = 125   -- ms per flash cycle (8 Hz: clearly visible as a strobe)
+SensorPod.STROBE_ON = 50        -- ms each flash lasts
 
 function SensorPod.prerequisitesPresent(specializations)
     return SpecializationUtil.hasSpecialization(Foldable, specializations)
@@ -26,6 +26,8 @@ function SensorPod.initSpecialization()
     schema:register(XMLValueType.NODE_INDEX, "vehicle.sensorPod.strobe(?)#node", "Strobe flash mesh")
     schema:register(XMLValueType.NODE_INDEX, "vehicle.sensorPod.liftGlow(?)#node", "Steady glow on the lifting pod; dark while the pod is down")
     schema:register(XMLValueType.NODE_INDEX, "vehicle.sensorPod.activeGlow(?)#node", "Steady glow on a fixed pod; dark while not in use")
+    schema:register(XMLValueType.NODE_INDEX, "vehicle.sensorPod.extraLift(?)#node", "Another pod that rises in step with the main lift")
+    schema:register(XMLValueType.FLOAT, "vehicle.sensorPod.extraLift(?)#height", "Its lift height in meters", 0.20)
     schema:setXMLSpecializationType()
 end
 
@@ -75,6 +77,15 @@ function SensorPod:onLoad(savegame)
         end
     end)
     spec.activeGlowVisible = false
+
+    spec.extraLifts = {}
+    self.xmlFile:iterate(key .. ".extraLift", function(_, liftKey)
+        local node = self.xmlFile:getValue(liftKey .. "#node", nil, self.components, self.i3dMappings)
+        if node ~= nil then
+            local x, y, z = getTranslation(node)
+            table.insert(spec.extraLifts, {node = node, x = x, y = y, z = z, height = self.xmlFile:getValue(liftKey .. "#height", 0.20)})
+        end
+    end)
     spec.strobeTimer = 0
 
     spec.holdTimer = 0
@@ -141,6 +152,10 @@ function SensorPod:onUpdate(dt)
                 spec.liftCurrent = spec.liftCurrent - step
             end
             setTranslation(spec.liftNode, spec.liftX, spec.liftY + spec.liftCurrent, spec.liftZ)
+            local fraction = spec.liftHeight > 0 and spec.liftCurrent / spec.liftHeight or 0
+            for _, lift in ipairs(spec.extraLifts) do
+                setTranslation(lift.node, lift.x, lift.y + lift.height * fraction, lift.z)
+            end
         end
         podUp = spec.liftCurrent >= spec.liftHeight * 0.95
 
